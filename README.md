@@ -1,6 +1,6 @@
 # Full-adder verification in SystemVerilog
 
-A gate-level one-bit full adder with a class-based SystemVerilog testbench. The [original EDA Playground project](https://edaplayground.com/x/iLb9) contains the same ten source files.
+A gate-level one-bit full adder with a class-based SystemVerilog testbench. The [original EDA Playground project](https://edaplayground.com/x/iLb9) provides the starting point for this repository.
 
 [Design](rtl/design.sv) · [Testbench](tb/testbench.sv) · [Environment](tb/environment.sv) · [Scoreboard](tb/scoreboard.sv)
 
@@ -41,6 +41,6 @@ vcs -full64 -sverilog -timescale=1ns/1ps +incdir+tb rtl/design.sv tb/testbench.s
 
 Alternatively, open the linked playground and select **Run**. Inspect the scoreboard messages and `dump.vcd`.
 
-## What the original test checks
+## Testbench timing
 
-The driver schedules four transactions without waiting between them. The monitor samples every `#1`, so it can read the final input four times. The exported VCS 2025.06 waveform showed one stable combination, `abc = 100`, with `sum = 1` and `carry = 0`. This result is correct for that input. Four scoreboard messages do not establish coverage of all eight input combinations.
+The driver applies four randomized input combinations at 0, 2, 4 and 6 ns. The monitor samples at 1, 3, 5 and 7 ns, halfway through each interval. The scoreboard checks the sum and carry for each sample.
