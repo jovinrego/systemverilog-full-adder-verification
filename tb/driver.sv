@@ -25,7 +25,7 @@ class driver;
         vif.a <= trans.a;
         vif.b <= trans.b;
         vif.c <= trans.c;
-      //  #10;
+        #2;
        // trans.sum <= vif.sum;
        // trans.carry <= vif.carry;
         

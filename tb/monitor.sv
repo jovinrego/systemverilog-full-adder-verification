@@ -31,6 +31,7 @@ class monitor;
     mon2scb.put(trans);
       
     trans.display("monitor class signals");
+    #1;
       
     end
   endtask
